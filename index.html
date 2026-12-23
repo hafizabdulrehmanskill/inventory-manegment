@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REHMAN INVENTORY PRO — VIP Luxury Enterprise ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            headline: ['"Red Hat Text"', 'sans-serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="font-body antialiased selection:bg-[#D4AF37]/30">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Luxury VIP Navigation Rail -->
+    <aside id="app-sidebar" class="vip-rail fixed inset-y-0 left-0 z-50 w-64 min-h-screen text-white flex flex-col justify-between transform -translate-x-full transition-transform duration-200 lg:static lg:translate-x-0 lg:shrink-0 no-print">
+      <div class="flex flex-col flex-1 min-h-0">
+        <!-- Brand Shield Header -->
+        <div class="px-5 py-5 border-b border-amber-500/20 flex items-center justify-between gap-2">
+          <a href="#dashboard" data-nav="dashboard" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-lg bg-[#090B10] border border-[#D4AF37]/60 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(212,175,55,0.25)] group-hover:border-[#F3D578] transition-colors">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="vipShieldGold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F3D578"/>
+                    <stop offset="100%" stop-color="#9A7B1C"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 5.5L12 2L20 5.5V12.5C20 17.2 16.6 20.9 12 22C7.4 20.9 4 17.2 4 12.5V5.5Z" stroke="url(#vipShieldGold)" stroke-width="1.75"/>
+                <path d="M8.5 15V8.5H12.5C13.9 8.5 14.8 9.3 14.8 10.5C14.8 11.5 14.1 12.2 13.1 12.4L15.2 15H13.2L11.3 12.6H10.2V15H8.5ZM10.2 11.2H12.2C12.8 11.2 13.1 10.9 13.1 10.5C13.1 10 12.8 9.8 12.2 9.8H10.2V11.2Z" fill="#F8FAFC"/>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-sm font-bold tracking-wider text-white">REHMAN</span>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-[#F3D578]">Inventory Pro</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-slate-300 hover:text-white">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- 15-Screen Navigation Menu -->
+        <nav id="main-nav" aria-label="Main Navigation" class="px-3 py-4 flex flex-col gap-1 overflow-y-auto flex-1"></nav>
+      </div>
+
+      <!-- VIP Seal Footer -->
+      <div class="p-4 border-t border-amber-500/20">
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-[#F3D578]" style="font-variation-settings:'FILL' 1;">verified</span>
+          <div class="flex flex-col min-w-0">
+            <span id="sidebar-hq-title" class="text-xs font-semibold text-white truncate">Lahore HQ</span>
+            <span id="sidebar-vip-sub" class="text-[11px] text-[#F3D578]/90 truncate">VIP Enterprise • PKR</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Navigation Bar -->
+      <header class="vip-header sticky top-0 z-30 px-4 lg:px-7 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="sidebar-open-btn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg vip-btn-secondary">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-[var(--gold)] absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input id="global-search" type="search" placeholder="Search products, SKU, invoices, customers, or vouchers..." class="vip-input w-full ps-9 pe-14 py-2 rounded-lg text-xs sm:text-sm">
+            <kbd class="hidden sm:inline-block absolute end-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono rounded border border-[var(--border-subtle)] text-[var(--text-muted)]">Ctrl+K</kbd>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Date Pill -->
+          <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
+            <span class="material-symbols-outlined text-[16px] text-[var(--gold)]">calendar_today</span>
+            <span id="header-date" class="font-medium tabular-nums">17 Dec 2026</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button type="button" data-action="toggle-theme" class="vip-btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold" title="Switch VIP Dark / Executive Light Mode">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[17px] text-[var(--gold)]">light_mode</span>
+            <span id="theme-toggle-label" class="hidden sm:inline">Exec Light</span>
+          </button>
+
+          <!-- Bilingual EN / UR Selector -->
+          <div>
+            <label for="language-select" class="sr-only">Language</label>
+            <select id="language-select" class="vip-input pl-2.5 pr-7 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+              <option value="EN">EN (English)</option>
+              <option value="UR">UR (اردو)</option>
+            </select>
+          </div>
+
+          <!-- Notifications Center -->
+          <div class="relative">
+            <button id="notif-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-lg vip-btn-secondary">
+              <span class="material-symbols-outlined text-[20px]">notifications</span>
+              <span id="notif-badge" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#D4AF37] text-[#090B10] text-[10px] font-bold tabular-nums shadow">4</span>
+            </button>
+
+            <div id="notif-popover" class="hidden absolute end-0 mt-2 w-80 sm:w-96 rounded-xl modal-panel z-50 overflow-hidden">
+              <div class="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between">
+                <span class="font-headline text-sm font-bold text-[var(--text-primary)]">Executive Alerts</span>
+                <button type="button" data-action="mark-all-read" class="text-[11px] font-semibold text-[var(--gold-bright)] hover:underline">Mark all read</button>
+              </div>
+              <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-[var(--border-subtle)]"></div>
+            </div>
+          </div>
+
+          <!-- Abdul Rehman Profile -->
+          <a href="#settings" data-nav="settings" class="flex items-center gap-2.5 ps-2.5 border-s border-[var(--border-subtle)] hover:opacity-90">
+            <div class="w-9 h-9 rounded-full bg-[#090B10] border-2 border-[#D4AF37] flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(212,175,55,0.28)]">
+              <span class="font-headline text-xs font-bold text-[#F3D578]">AR</span>
+            </div>
+            <div class="hidden md:flex flex-col">
+              <span id="header-owner-name" class="text-xs font-semibold text-[var(--text-primary)]">Abdul Rehman</span>
+              <span id="header-owner-title" class="text-[11px] text-[var(--text-muted)]">Owner • Lahore</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <div class="gold-shimmer-line no-print"></div>
+
+      <!-- Dynamic Screen Outlet -->
+      <main id="app-main" class="flex-1 p-4 lg:p-7 max-w-[1600px] w-full mx-auto flex flex-col gap-6"></main>
+    </div>
+  </div>
+
+  <!-- Luxury Modal Overlay -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div id="modal-panel" class="modal-panel w-full rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <h2 id="modal-title" class="font-headline text-base font-bold text-[var(--gold-bright)]">Modal</h2>
+        <button type="button" data-action="close-modal" class="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 no-print"></div>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/screens_core.js"></script>
+  <script src="assets/screens_ops.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

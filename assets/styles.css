@@ -1,0 +1,361 @@
+/* ==========================================================================
+   REHMAN INVENTORY PRO — Executive Ledger Design System (VIP Luxury Edition)
+   Supports Dual Theme: VIP Obsidian & Brushed Gold (Dark) + Executive Navy (Light)
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #090B10;
+  --bg-rail: rgba(14, 17, 26, 0.96);
+  --bg-header: rgba(14, 17, 26, 0.85);
+  --bg-surface: rgba(22, 26, 38, 0.78);
+  --bg-surface-solid: #161A26;
+  --bg-surface-elevated: #1D2231;
+  --bg-surface-hover: rgba(30, 36, 54, 0.88);
+  --bg-input: rgba(15, 19, 30, 0.85);
+  --bg-table-head: #0E121D;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-gold: rgba(212, 175, 55, 0.34);
+  --border-gold-strong: rgba(243, 213, 120, 0.65);
+
+  --gold: #D4AF37;
+  --gold-bright: #F3D578;
+  --gold-dark: #9A7B1C;
+  --gold-tint: rgba(212, 175, 55, 0.14);
+
+  --navy: #0F1D3A;
+  --navy-deep: #091226;
+
+  --success: #4ADE80;
+  --success-bg: rgba(34, 197, 94, 0.15);
+  --success-border: rgba(74, 222, 128, 0.35);
+
+  --warning: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --warning-border: rgba(251, 191, 36, 0.38);
+
+  --error: #F87171;
+  --error-bg: rgba(239, 68, 68, 0.15);
+  --error-border: rgba(248, 113, 113, 0.38);
+
+  --card-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+  --gold-shadow: 0 8px 28px rgba(212, 175, 55, 0.18);
+}
+
+html.theme-light {
+  --bg-canvas: #F4F6F9;
+  --bg-rail: #091226;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-surface: #FFFFFF;
+  --bg-surface-solid: #FFFFFF;
+  --bg-surface-elevated: #F8FAFC;
+  --bg-surface-hover: #F1F4F9;
+  --bg-input: #F8FAFC;
+  --bg-table-head: #0F1D3A;
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+
+  --border-subtle: #E2E6EE;
+  --border-gold: rgba(212, 175, 55, 0.45);
+  --border-gold-strong: #D4AF37;
+
+  --gold: #D4AF37;
+  --gold-bright: #B68F1E;
+  --gold-dark: #755B00;
+  --gold-tint: #FFF4D6;
+
+  --success: #006D30;
+  --success-bg: #DCFCE7;
+  --success-border: rgba(0, 109, 48, 0.22);
+
+  --warning: #9B4500;
+  --warning-bg: #FEF3C7;
+  --warning-border: rgba(155, 69, 0, 0.24);
+
+  --error: #BA1A1A;
+  --error-bg: #FEE2E2;
+  --error-border: rgba(186, 26, 26, 0.24);
+
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+  --gold-shadow: 0 8px 24px rgba(15, 29, 58, 0.14);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+
+html:not(.theme-light) body {
+  background-image:
+    radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.09), transparent 48%),
+    radial-gradient(ellipse at bottom left, rgba(29, 34, 49, 0.55), transparent 55%);
+  background-attachment: fixed;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury Surfaces */
+.vip-rail {
+  background: var(--bg-rail);
+  border-right: 1px solid var(--border-gold);
+  backdrop-filter: blur(20px);
+}
+
+html[dir="rtl"] .vip-rail {
+  border-right: none;
+  border-left: 1px solid var(--border-gold);
+}
+
+.vip-header {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+}
+
+.vip-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(16px);
+  transition: border-color 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.vip-card-interactive:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-1px);
+}
+
+.vip-card-prestige {
+  background: linear-gradient(135deg, #0F1D3A 0%, #162647 55%, #0B152C 100%);
+  color: #F8FAFC;
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: var(--gold-shadow);
+}
+
+html:not(.theme-light) .vip-card-prestige {
+  background: linear-gradient(135deg, rgba(29, 34, 49, 0.95) 0%, rgba(17, 20, 29, 0.98) 65%, rgba(45, 36, 12, 0.45) 100%);
+}
+
+.vip-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.vip-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+}
+
+.vip-input option {
+  background: #11141D;
+  color: #F8FAFC;
+}
+
+html.theme-light .vip-input option {
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.vip-btn-primary {
+  background: linear-gradient(135deg, #D4AF37 0%, #F3D578 55%, #C59B27 100%);
+  color: #090B10;
+  font-weight: 600;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.28);
+  transition: filter 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.vip-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.42);
+}
+
+html.theme-light .vip-btn-primary {
+  background: linear-gradient(135deg, #0F1D3A 0%, #1B2E57 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 29, 58, 0.2);
+}
+
+html.theme-light .vip-btn-primary:hover {
+  background: linear-gradient(135deg, #091226 0%, #152548 100%);
+}
+
+.vip-btn-secondary {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.vip-btn-secondary:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-surface-hover);
+}
+
+/* Table Styling */
+.vip-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(16px);
+}
+
+.vip-table thead {
+  background: var(--bg-table-head);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.vip-table thead th {
+  color: #F8FAFC;
+}
+
+.vip-table thead th.th-gold {
+  color: #F3D578;
+}
+
+.vip-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 150ms ease-out;
+}
+
+.vip-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.vip-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+
+/* Status Badges */
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.badge-error {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.badge-gold {
+  background: var(--gold-tint);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-gold);
+}
+
+html.theme-light .badge-gold {
+  color: #755B00;
+}
+
+/* Sidebar Nav Items */
+.nav-item {
+  color: #CBD5E1;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.nav-item:hover {
+  background: rgba(212, 175, 55, 0.08);
+  color: #FFFFFF;
+}
+
+.nav-item.active {
+  background: rgba(212, 175, 55, 0.14);
+  color: #F3D578;
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
+}
+
+html.theme-light .nav-item.active {
+  background: #0F1D3A;
+  color: #FFFFFF;
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+/* Gold Shimmer Hairline */
+.gold-shimmer-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #9A7B1C 20%, #F3D578 50%, #9A7B1C 80%, transparent 100%);
+}
+
+/* Modal Backdrop & Enter */
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-panel {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  animation: modalFadeIn 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Print Styles for VIP Invoices & Financial Statements */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  aside#app-sidebar,
+  header.vip-header,
+  .no-print {
+    display: none !important;
+  }
+  #print-area {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+}

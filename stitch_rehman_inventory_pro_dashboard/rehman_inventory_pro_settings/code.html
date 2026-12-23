@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REHMAN INVENTORY PRO — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F1D3A',
+        'brand-navy-deep': '#091226',
+        'brand-obsidian': '#111318',
+        'brand-gold': '#D4AF37',
+        'brand-gold-soft': '#FFF4D6',
+        'brand-gold-dark': '#755B00',
+        'canvas-grey': '#F4F6F9',
+        'card-white': '#FFFFFF',
+        'border-subtle': '#E2E6EE',
+        'light-primary': '#0F1D3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9E2FF',
+        'light-on-primary-container': '#0C1B38',
+        'light-secondary': '#755B00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFCE',
+        'light-on-secondary-container': '#241A00',
+        'light-tertiary': '#23304E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E8ECF2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F4F9',
+        'light-surface-container-high': '#E5EAF2',
+        'light-surface-container-highest': '#DCE2EC',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E6EE',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#331200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#B9C6EB',
+        'dark-on-primary': '#0C1B38',
+        'dark-primary-container': '#0F1D3A',
+        'dark-on-primary-container': '#D9E2FF',
+        'dark-secondary': '#ECC246',
+        'dark-on-secondary': '#241A00',
+        'dark-secondary-container': '#584400',
+        'dark-on-secondary-container': '#FFE08E',
+        'dark-tertiary': '#9EABCF',
+        'dark-on-tertiary': '#0C1B38',
+        'dark-background': '#091226',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F1D3A',
+        'dark-surface-dim': '#091226',
+        'dark-surface-bright': '#1E2D4D',
+        'dark-surface-container-lowest': '#070E1E',
+        'dark-surface-container-low': '#0F1D3A',
+        'dark-surface-container': '#162647',
+        'dark-surface-container-high': '#1E3056',
+        'dark-surface-container-highest': '#273B66',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#283757',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-brand-obsidian/60 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Identical Shell, Settings Active) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-brand-navy-deep text-light-on-primary border-r border-dark-outline-variant flex flex-col justify-between transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-lg border-b border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-brand-navy border border-brand-gold/50 flex items-center justify-center shrink-0 shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 5.5L12 2L20 5.5V12.5C20 17.2 16.6 20.9 12 22C7.4 20.9 4 17.2 4 12.5V5.5Z" stroke="#D4AF37" stroke-width="1.75"></path>
+                <path d="M8.5 15V8.5H12.5C13.9 8.5 14.8 9.3 14.8 10.5C14.8 11.5 14.1 12.2 13.1 12.4L15.2 15H13.2L11.3 12.6H10.2V15H8.5ZM10.2 11.2H12.2C12.8 11.2 13.1 10.9 13.1 10.5C13.1 10 12.8 9.8 12.2 9.8H10.2V11.2Z" fill="#FFFFFF"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-primary tracking-wide">REHMAN</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold uppercase tracking-wider">Inventory Pro</span>
+            </div>
+          </div>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-md">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main Navigation" class="px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/RehmanInventoryProDashboard.html" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+          </a>
+
+          <a href="../products/ProductsCatalog.html" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">inventory_2</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Products</span>
+          </a>
+
+          <a href="#categories" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">category</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Categories</span>
+          </a>
+
+          <a href="#stock-in" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-dark-success">add_box</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Stock In (+)</span>
+          </a>
+
+          <a href="#stock-out" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-brand-gold">indeterminate_check_box</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Stock Out (-)</span>
+          </a>
+
+          <a href="../sales/SalesOrders.html" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">point_of_sale</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Sales</span>
+          </a>
+
+          <a href="#purchases" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Purchases</span>
+          </a>
+
+          <a href="#customers" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">groups</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Customers</span>
+          </a>
+
+          <a href="#suppliers" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">local_shipping</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Suppliers</span>
+          </a>
+
+          <a href="../expenses/ExpensesLedger.html" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">receipt_long</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Expenses</span>
+          </a>
+
+          <a href="#profit-loss" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">account_balance</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Profit &amp; Loss</span>
+          </a>
+
+          <a href="#reports" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">analytics</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Reports</span>
+          </a>
+
+          <a href="#staff" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">badge</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Staff Management</span>
+          </a>
+
+          <a href="#settings" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-brand-navy text-light-on-primary border border-brand-gold/40 shadow-sm">
+            <span class="material-symbols-outlined text-title-md text-brand-gold" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Settings</span>
+          </a>
+
+          <a href="#backup" data-nav-item class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-brand-navy hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">cloud_sync</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Backup &amp; Restore</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-dark-outline-variant">
+        <div class="p-gutter-sm rounded-md bg-brand-navy border border-dark-outline-variant flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-brand-gold" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">Lahore HQ</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">VIP Enterprise • PKR</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar (Identical Shell) -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm flex-1 min-w-0">
+          <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-md">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input id="global-search" type="search" placeholder="Search products, SKU, invoices, or suppliers..." aria-label="Search settings" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-gold">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md text-light-primary">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">16 Dec 2026</span>
+          </div>
+
+          <div class="relative">
+            <label for="language-select" class="sr-only">Language selector</label>
+            <select id="language-select" class="pl-gutter-sm pr-gutter-lg py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-gold cursor-pointer">
+              <option value="EN">EN (English)</option>
+              <option value="UR">UR (اردو)</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="4 unread notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-gold">
+            <span class="material-symbols-outlined text-headline-md">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs rounded-full bg-brand-gold text-brand-obsidian font-label text-label-sm tabular-nums shadow-sm">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <div class="w-10 h-10 rounded-full bg-brand-navy border-2 border-brand-gold flex items-center justify-center text-light-on-primary shrink-0">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-brand-gold">AR</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Abdul Rehman</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Owner • Lahore</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Settings Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Enterprise Settings</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+              Configure business identity, PKR tax rules, warehouse alerts, and automated cloud backups.
+            </p>
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-brand-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <span data-design-text-token="label-lg">Save Configuration</span>
+          </button>
+        </section>
+
+        <!-- Identity Card (VIP Enterprise Profile) -->
+        <section class="bg-brand-navy text-light-on-primary border border-brand-gold/50 rounded-md p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-brand-navy-deep border-2 border-brand-gold flex items-center justify-center shrink-0">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-gold">AR</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Abdul Rehman</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-brand-gold text-brand-obsidian font-label text-label-sm">VIP Owner</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">REHMAN INVENTORY PRO • Lahore, Pakistan • NTN: 42101-8894120-7</p>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-brand-gold tabular-nums">License: ENT-PK-2026-VIP</span>
+        </section>
+
+        <!-- Business Profile & Currency Settings -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Business &amp; Location Details</h2>
+            </header>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="biz-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Enterprise Name</label>
+                <input id="biz-name" type="text" value="REHMAN INVENTORY PRO" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-gold">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="biz-owner" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Business Owner</label>
+                <input id="biz-owner" type="text" value="Abdul Rehman" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-gold">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="biz-location" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Headquarters Location</label>
+                <input id="biz-location" type="text" value="Gulberg III, Lahore, Pakistan" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-gold">
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Currency &amp; Operational Controls</h2>
+            </header>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="currency-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Primary Ledger Currency</label>
+                <select id="currency-select" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                  <option value="PKR" selected>PKR — Pakistani Rupee (Rs.)</option>
+                  <option value="USD">USD — US Dollar ($)</option>
+                </select>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-sm border-b border-light-outline-variant">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Low Stock Auto-Alerts</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Notify when SKU drops below 15 units</span>
+                </div>
+                <input type="checkbox" checked aria-label="Enable low stock auto-alerts" class="w-5 h-5 rounded border-light-outline text-brand-navy focus:ring-brand-gold">
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Daily Cloud Backup (02:00 PKT)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Encrypted snapshot of all Lahore ledgers</span>
+                </div>
+                <input type="checkbox" checked aria-label="Enable daily cloud backup" class="w-5 h-5 rounded border-light-outline text-brand-navy focus:ring-brand-gold">
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Isolated Destructive / Reset Section -->
+        <section class="bg-light-surface border border-light-error/30 rounded-md p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-error">Audit Lock &amp; Fiscal Year Reset</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+              Closing FY 2026 archives all completed PKR transactions and locks historical ledgers for FBR compliance.
+            </p>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-error-container text-light-on-error-container font-label text-label-lg shrink-0 hover:bg-light-error hover:text-light-on-error transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Close Fiscal Year</span>
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+    })();
+  </script>
+
+
+</body></html>
